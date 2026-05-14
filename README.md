@@ -1,96 +1,96 @@
 # Mautic CF7
 
-> Plugin gratuito do WordPress para integrar os formulários do **Contact Form 7** com o **Mautic**.
+> Free WordPress plugin that integrates **Contact Form 7** with **Mautic**.
 
-Cada vez que um formulário do CF7 é enviado, este plugin replica os dados — junto com parâmetros UTM, IP do visitante e o ID do formulário Mautic — para o endpoint `/form/submit` da sua instância do Mautic. Sem APIs externas, sem chave de licença, sem cadastro.
-
----
-
-## Por que usar
-
-- **Zero custo.** Sem mensalidades, sem limite de envios.
-- **Sem dependência de Elementor.** Funciona com o Contact Form 7, que é leve e gratuito.
-- **Configuração por formulário.** Cada formulário do CF7 pode apontar para um Mautic / Form ID diferente.
-- **UTMs nativos.** Os parâmetros `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` são repassados automaticamente quando existem como campos do formulário.
-- **Não bloqueia o usuário.** Se o Mautic estiver lento ou fora do ar, o formulário CF7 ainda completa o envio normalmente.
+Every time a CF7 form is submitted, this plugin replicates the data — along with UTM parameters, visitor IP and the Mautic form ID — to the `/form/submit` endpoint of your Mautic instance. No external APIs, no license keys, no signup.
 
 ---
 
-## Requisitos
+## Why use it
 
-| Componente        | Versão mínima |
-|-------------------|---------------|
-| WordPress         | 5.0           |
-| PHP               | 7.3           |
-| Contact Form 7    | 5.0           |
-| Mautic            | 3.x ou 4.x    |
+- **Zero cost.** No monthly fees, no submission limits.
+- **No Elementor dependency.** Works with Contact Form 7, which is lightweight and free.
+- **Per-form configuration.** Each CF7 form can point to a different Mautic instance / Form ID.
+- **Native UTM support.** The parameters `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `utm_term` are forwarded automatically when they exist as form fields.
+- **Doesn't block the visitor.** If Mautic is slow or unreachable, the CF7 form still completes the submission flow normally.
 
 ---
 
-## Instalação
+## Requirements
 
-### Opção 1 — Baixar o ZIP
+| Component         | Minimum version |
+|-------------------|-----------------|
+| WordPress         | 5.0             |
+| PHP               | 7.3             |
+| Contact Form 7    | 5.0             |
+| Mautic            | 7.1             |
 
-1. Baixe este repositório como ZIP: **Code → Download ZIP**.
-2. Renomeie o arquivo para `mautic-cf7.zip`.
-3. No WordPress, vá em **Plugins → Adicionar Novo → Enviar Plugin** e selecione o ZIP.
-4. Ative o plugin.
+---
 
-### Opção 2 — Via FTP / SSH
+## Installation
+
+### Option 1 — Download the ZIP
+
+1. Download this repository as a ZIP: **Code → Download ZIP**.
+2. Rename the file to `mautic-cf7.zip`.
+3. In WordPress, go to **Plugins → Add New → Upload Plugin** and select the ZIP.
+4. Activate the plugin.
+
+### Option 2 — Via FTP / SSH
 
 ```bash
 cd wp-content/plugins
 git clone https://github.com/LPecanha/mautic-cf7.git
 ```
 
-Depois ative em **Plugins → Plugins Instalados**.
+Then activate it under **Plugins → Installed Plugins**.
 
 ---
 
-## Configuração
+## Configuration
 
-### 1. Crie o formulário no Mautic
+### 1. Create the form in Mautic
 
-No Mautic, vá em **Components → Forms → New** e crie um formulário do tipo **Campaign Form** (ou Standalone). Anote:
+In Mautic, go to **Components → Forms → New** and create a form (Campaign Form or Standalone). Write down:
 
-- O **ID** do formulário (aparece na URL: `/s/forms/view/42` → ID é `42`).
-- Os **aliases** de cada campo (na aba *Fields*, clique no campo → o alias é o nome técnico, ex.: `email`, `first_name`).
+- The **ID** of the form (visible in the URL: `/s/forms/view/42` → ID is `42`).
+- The **alias** of every field (under the *Fields* tab, click a field → the alias is the technical name, e.g. `email`, `first_name`).
 
-### 2. Crie o formulário no Contact Form 7
+### 2. Build the matching form in Contact Form 7
 
-Os `name` das tags do CF7 precisam **bater exatamente** com os aliases do Mautic. Exemplo:
+The `name` of each CF7 tag must **exactly match** the Mautic alias. Example:
 
 ```text
-<label> Nome
+<label> First name
   [text* first_name] </label>
 
 <label> E-mail
   [email* email] </label>
 
-<label> Telefone
-  [tel telefone] </label>
+<label> Phone
+  [tel phone] </label>
 
-[submit "Enviar"]
+[submit "Send"]
 ```
 
-> ⚠️ Se o alias no Mautic é `first_name`, a tag no CF7 precisa ser `[text* first_name]`, **não** `[text* nome]`.
+> ⚠️ If the alias in Mautic is `first_name`, the CF7 tag must be `[text* first_name]` — **not** `[text* name]`.
 
-### 3. Conecte o formulário ao Mautic
+### 3. Connect the form to Mautic
 
-No editor do formulário CF7, clique na aba **Mautic** (adicionada pelo plugin):
+In the CF7 form editor, click the **Mautic** tab (added by this plugin):
 
-| Campo              | O que preencher                                                            |
-|--------------------|-----------------------------------------------------------------------------|
-| **Mautic Form URL**| URL base da sua instância (ex.: `https://mautic.suaempresa.com`). Sem `/s/` no final. |
-| **Mautic Form ID** | Número do formulário Mautic (ex.: `42`).                                   |
+| Field              | What to fill in                                                              |
+|--------------------|------------------------------------------------------------------------------|
+| **Mautic Form URL**| Base URL of your Mautic instance (e.g. `https://mautic.yourcompany.com`). Do not include `/s/` at the end. |
+| **Mautic Form ID** | Numeric ID of the Mautic form (e.g. `42`).                                   |
 
-Salve o formulário. Pronto — todos os envios deste formulário CF7 vão pro Mautic.
+Save the form. That's it — every submission from this CF7 form will land in Mautic.
 
 ---
 
-## Repassando UTMs
+## Forwarding UTMs
 
-Se você usa campanhas com UTM (Google Ads, Facebook, e-mail marketing etc.), adicione campos ocultos no CF7 e popule via JavaScript a partir da query string:
+If you run campaigns with UTM parameters (Google Ads, Facebook, email marketing, etc.), add hidden fields to your CF7 form and populate them via JavaScript from the URL query string:
 
 ```text
 [hidden utm_source]
@@ -100,77 +100,77 @@ Se você usa campanhas com UTM (Google Ads, Facebook, e-mail marketing etc.), ad
 [hidden utm_term]
 ```
 
-Os parâmetros são automaticamente anexados na chamada ao Mautic quando estiverem presentes.
+The parameters are automatically appended to the Mautic call whenever they're present.
 
-> Para popular os hidden fields a partir da URL, você pode usar o plugin **Contact Form 7 Dynamic Text Extension** ou um snippet JS simples.
+> To populate hidden fields from the URL, you can use the **Contact Form 7 Dynamic Text Extension** plugin or a small JS snippet.
 
 ---
 
-## Como funciona por baixo do capô
+## How it works under the hood
 
-1. Você ativa o plugin → ele adiciona um painel **Mautic** no editor do CF7 (via filtro `wpcf7_editor_panels`).
-2. Você preenche URL + Form ID → salvos como `post_meta` no formulário CF7 (`_mautic_cf7_url` e `_mautic_cf7_form_id`).
-3. Visitante envia o formulário → o CF7 valida, dispara a ação `wpcf7_before_send_mail`.
-4. O plugin escuta essa ação, lê os campos via `WPCF7_Submission::get_posted_data()` e faz um `POST` para:
+1. You activate the plugin → it adds a **Mautic** panel to the CF7 editor (via the `wpcf7_editor_panels` filter).
+2. You fill in URL + Form ID → both are saved as `post_meta` on the CF7 form (`_mautic_cf7_url` and `_mautic_cf7_form_id`).
+3. A visitor submits the form → CF7 validates it and fires the `wpcf7_before_send_mail` action.
+4. The plugin listens for that action, reads the fields via `WPCF7_Submission::get_posted_data()` and sends a `POST` request to:
 
 ```text
 {mautic_url}/form/submit?formId={id}&utm_source=...&utm_medium=...
 ```
 
-Corpo da requisição:
+Request body:
 
 ```php
 [
     'mauticform' => [
         'formId'     => '42',
-        'first_name' => 'João',
-        'email'      => 'joao@exemplo.com',
-        // ... demais campos
+        'first_name' => 'John',
+        'email'      => 'john@example.com',
+        // ... remaining fields
     ]
 ]
 ```
 
-Headers `Client-Ip` e `X-Forwarded-For` são enviados com o IP do visitante para preservar o tracking de geolocalização no Mautic.
+The `Client-Ip` and `X-Forwarded-For` headers are sent with the visitor's IP so Mautic can preserve geolocation tracking.
 
 ---
 
-## Resolução de problemas
+## Troubleshooting
 
-**Os envios não aparecem no Mautic.**
-- Verifique se o **Form ID** corresponde mesmo ao formulário Mautic que você está olhando.
-- Confirme que a **URL do Mautic** está correta e acessível pela internet (não pode ser `localhost` se o WordPress estiver em outro servidor).
-- Acesse `{mautic_url}/form/submit?formId=X` direto no navegador — deve retornar a página do formulário Mautic. Se der 404, o formulário não existe ou está despublicado.
+**Submissions are not showing up in Mautic.**
+- Check that the **Form ID** really corresponds to the Mautic form you're looking at.
+- Confirm the **Mautic URL** is correct and reachable from the public internet (it can't be `localhost` if WordPress lives on a different server).
+- Open `{mautic_url}/form/submit?formId=X` directly in your browser — it should return the Mautic form page. If you get a 404, the form doesn't exist or is unpublished.
 
-**Os envios chegam mas os campos estão vazios.**
-- Os `name` das tags do CF7 precisam casar com os **aliases** dos campos no Mautic, e não com os "labels" exibidos.
-- Cuidado com letras maiúsculas/minúsculas e hifens vs. underscores.
+**Submissions arrive but fields are empty.**
+- The `name` of each CF7 tag must match the **alias** of the Mautic field — not the visible "label".
+- Watch out for uppercase/lowercase and hyphens vs. underscores.
 
-**O formulário CF7 fica "rodando" antes de mostrar a mensagem de sucesso.**
-- Significa que o Mautic está lento ou inacessível. Verifique a latência de rede entre o WordPress e o Mautic.
-- Por padrão a chamada ao Mautic é síncrona (espera resposta). Se você quiser desacoplar, edite [`includes/integrations/Mautic_CF7_Integration.php`](includes/integrations/Mautic_CF7_Integration.php) e adicione `'blocking' => false` e `'timeout' => 4` aos argumentos do `wp_remote_post()`.
+**The CF7 form spins for a while before showing the success message.**
+- This means Mautic is slow or unreachable. Check the network latency between WordPress and Mautic.
+- By default the call to Mautic is synchronous (waits for a response). If you want to decouple it, edit [`includes/integrations/Mautic_CF7_Integration.php`](includes/integrations/Mautic_CF7_Integration.php) and add `'blocking' => false` and `'timeout' => 4` to the arguments of `wp_remote_post()`.
 
-**Mensagem `"Mautic CF7 requer Contact Form 7 instalado e ativado"`.**
-- Instale e ative o Contact Form 7. O plugin só funciona com ele.
-
----
-
-## Segurança
-
-- O painel admin usa `nonce` (`mautic_cf7_save_settings`) para proteger contra CSRF.
-- Todos os outputs no admin são escapados (`esc_attr`, `esc_html__`).
-- Inputs passam por `esc_url_raw` e `sanitize_text_field` antes do `update_post_meta`.
-- O plugin **não** armazena dados de submissão localmente — só repassa para o Mautic.
+**Message `"Mautic CF7 requires Contact Form 7 installed and active"`.**
+- Install and activate Contact Form 7. The plugin only works with it.
 
 ---
 
-## Licença
+## Security
+
+- The admin panel uses a `nonce` (`mautic_cf7_save_settings`) to protect against CSRF.
+- All admin outputs are escaped (`esc_attr`, `esc_html__`).
+- Inputs are sanitized with `esc_url_raw` and `sanitize_text_field` before `update_post_meta`.
+- The plugin **does not** store submission data locally — it just forwards it to Mautic.
+
+---
+
+## License
 
 [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html)
 
 ---
 
-## Autor
+## Author
 
-Desenvolvido por **[Lucas Peçanha](https://github.com/LPecanha)**.
+Built by **[Lucas Peçanha](https://github.com/LPecanha)**.
 
-Issues, sugestões e PRs são bem-vindos: [github.com/LPecanha/mautic-cf7/issues](https://github.com/LPecanha/mautic-cf7/issues).
+Issues, feature requests and PRs are welcome: [github.com/LPecanha/mautic-cf7/issues](https://github.com/LPecanha/mautic-cf7/issues).

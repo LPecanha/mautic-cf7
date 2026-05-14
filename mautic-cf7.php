@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Mautic CF7
  * Plugin URI: https://github.com/LPecanha/mautic-cf7
- * Description: Integre o seu Contact Form 7 com o Mautic DE GRAÇA.
+ * Description: Connect your Contact Form 7 forms to Mautic for free. Adds a "Mautic" panel to the CF7 form editor and forwards every submission — along with UTM parameters and visitor IP — to your Mautic instance.
  * Version: 1.0.0
  * Author: Lucas Peçanha
  * Author URI: https://github.com/LPecanha

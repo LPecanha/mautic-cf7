@@ -52,11 +52,11 @@ class Mautic_CF7_Integration {
 
 		wp_nonce_field( 'mautic_cf7_save_settings', 'mautic_cf7_nonce' );
 		?>
-		<h2><?php esc_html_e( 'Integração com Mautic', 'mautic-cf7' ); ?></h2>
+		<h2><?php esc_html_e( 'Mautic Integration', 'mautic-cf7' ); ?></h2>
 
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Configure a integração deste formulário com o Mautic.', 'mautic-cf7' ); ?>
+				<?php esc_html_e( 'Configure this form\'s integration with Mautic.', 'mautic-cf7' ); ?>
 			</legend>
 
 			<table class="form-table" role="presentation">

@@ -87,7 +87,7 @@ final class Plugin {
 
 		$message = sprintf(
 			/* translators: 1: Plugin name 2: Contact Form 7 */
-			esc_html__( '"%1$s" requer "%2$s" instalado e ativado.', 'mautic-cf7' ),
+			esc_html__( '"%1$s" requires "%2$s" to be installed and active.', 'mautic-cf7' ),
 			'<strong>' . esc_html__( 'Mautic CF7', 'mautic-cf7' ) . '</strong>',
 			'<strong>' . esc_html__( 'Contact Form 7', 'mautic-cf7' ) . '</strong>'
 		);
@@ -104,7 +104,7 @@ final class Plugin {
 
 		$message = sprintf(
 			/* translators: 1: Plugin name 2: Contact Form 7 3: Required CF7 version */
-			esc_html__( '"%1$s" requer "%2$s" na versão %3$s ou superior.', 'mautic-cf7' ),
+			esc_html__( '"%1$s" requires "%2$s" version %3$s or higher.', 'mautic-cf7' ),
 			'<strong>' . esc_html__( 'Mautic CF7', 'mautic-cf7' ) . '</strong>',
 			'<strong>' . esc_html__( 'Contact Form 7', 'mautic-cf7' ) . '</strong>',
 			self::MINIMUM_CF7_VERSION
@@ -122,7 +122,7 @@ final class Plugin {
 
 		$message = sprintf(
 			/* translators: 1: Plugin name 2: PHP 3: Required PHP version */
-			esc_html__( '"%1$s" requer "%2$s" na versão %3$s ou superior.', 'mautic-cf7' ),
+			esc_html__( '"%1$s" requires "%2$s" version %3$s or higher.', 'mautic-cf7' ),
 			'<strong>' . esc_html__( 'Mautic CF7', 'mautic-cf7' ) . '</strong>',
 			'<strong>' . esc_html__( 'PHP', 'mautic-cf7' ) . '</strong>',
 			self::MINIMUM_PHP_VERSION

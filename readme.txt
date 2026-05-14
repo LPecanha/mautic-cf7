@@ -9,37 +9,39 @@ Stable tag: 1.0.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Integra os formulários do Contact Form 7 com o Mautic de forma gratuita.
+Connect your Contact Form 7 forms to Mautic for free.
 
 == Description ==
 
-Adiciona um painel "Mautic" no editor de cada formulário do Contact Form 7 com dois campos:
+Adds a "Mautic" panel to the editor of every Contact Form 7 form, with two fields:
 
-* **Mautic Form URL** — URL base da sua instalação Mautic (ex.: https://mautic.suaempresa.com).
-* **Mautic Form ID**  — ID numérico do formulário no Mautic.
+* **Mautic Form URL** — Base URL of your Mautic instance (e.g. https://mautic.yourcompany.com).
+* **Mautic Form ID**  — Numeric ID of the Mautic form.
 
-Quando o formulário CF7 é enviado e passa nas validações, o plugin replica os campos
-para o endpoint `/form/submit?formId=...` do Mautic, encaminhando também os parâmetros
-UTM (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) caso estejam
-presentes como campos do formulário.
+When the CF7 form is submitted and passes validation, the plugin replicates the fields
+to the `/form/submit?formId=...` endpoint of your Mautic instance and also forwards the
+UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`)
+whenever they are present as form fields.
 
 == Installation ==
 
-= Requisitos mínimos =
+= Minimum requirements =
 
-* WordPress 5.0 ou superior
-* PHP 7.3 ou superior
-* Contact Form 7 5.0 ou superior
+* WordPress 5.0 or higher
+* PHP 7.3 or higher
+* Contact Form 7 5.0 or higher
+* Mautic 7.1 or higher
 
-= Instalação =
+= Installation =
 
-1. Copie a pasta `mautic-cf7` para `wp-content/plugins/`.
-2. Ative o plugin em **Plugins → Plugins Instalados**.
-3. Edite um formulário em **Contato → Formulários de Contato** e abra a aba **Mautic**.
-4. Informe a URL do Mautic e o ID do formulário Mautic. Salve.
+1. Copy the `mautic-cf7` folder into `wp-content/plugins/`.
+2. Activate the plugin under **Plugins → Installed Plugins**.
+3. Edit a form under **Contact → Contact Forms** and open the **Mautic** tab.
+4. Fill in the Mautic URL and the Mautic Form ID. Save.
 
-== Mapeamento de campos ==
+== Field mapping ==
 
-Os `name` dos campos no shortcode CF7 (ex.: `[text* nome]`, `[email* email]`) precisam
-bater com os **aliases** dos campos no formulário Mautic. Para UTMs, use campos ocultos
-no CF7 com os `name` `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`.
+The `name` attribute of each CF7 shortcode (e.g. `[text* first_name]`, `[email* email]`)
+must match the **alias** of the corresponding field in the Mautic form. For UTM tracking,
+add hidden CF7 fields with the names `utm_source`, `utm_medium`, `utm_campaign`,
+`utm_content`, `utm_term`.
